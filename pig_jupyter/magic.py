@@ -54,6 +54,43 @@ def get_pwd() -> str:
         return "unknown"
 
 
+def get_notebook_path() -> Optional[str]:
+    """Get the current Jupyter notebook path if available
+
+    This tries multiple methods to detect the notebook path.
+    If unable to detect automatically, users can set it manually:
+        __notebook_path__ = "/path/to/notebook.ipynb"
+    """
+    try:
+        from IPython import get_ipython
+        ipython = get_ipython()
+
+        if ipython is None:
+            return None
+
+        # Method 1: Check if user manually set it
+        if hasattr(ipython, 'user_ns') and '__notebook_path__' in ipython.user_ns:
+            return ipython.user_ns['__notebook_path__']
+
+        # Method 2: Try ipykernel (works in JupyterLab and Notebook)
+        try:
+            import ipykernel
+            connection_file = Path(ipykernel.get_connection_file())
+            # Connection file is in the notebook's directory for some setups
+            return str(connection_file.parent)
+        except Exception:
+            pass
+
+        # Method 3: Check __file__ if available (VS Code)
+        if hasattr(ipython, '__file__'):
+            return ipython.__file__
+
+    except Exception:
+        pass
+
+    return None
+
+
 def parse_args(line: str) -> tuple[str, dict]:
     """Parse the magic line into type and arguments
 
@@ -117,6 +154,17 @@ class PigMagic(Magics):
                 "pwd": get_pwd(),
                 "date": datetime.now().isoformat(),
             }
+
+            # Add notebook path if available
+            notebook_path = get_notebook_path()
+            if notebook_path:
+                # Add as a tag and to message context
+                existing_tags = args.get("tags", "")
+                notebook_tag = f"notebook:{Path(notebook_path).stem}"
+                args["tags"] = f"{existing_tags},{notebook_tag}" if existing_tags else notebook_tag
+
+                # Also add full path to payload for reference
+                payload["notebook"] = notebook_path
 
             # Add optional fields
             if "tags" in args:

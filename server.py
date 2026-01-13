@@ -55,6 +55,7 @@ class PingRequest(BaseModel):
     message: Optional[str] = Field(None, description="Note content")
     title: Optional[str] = Field(None, description="Note title")
     tags: Optional[str] = Field(None, description="Comma-separated tags")
+    notebook: Optional[str] = Field(None, description="Jupyter notebook path")
 
 
 class PingResponse(BaseModel):
@@ -126,6 +127,9 @@ def create_markdown_file(ping: PingRequest, timestamp: datetime) -> Path:
 
     if ping.tags:
         frontmatter["tags"] = ping.tags
+
+    if ping.notebook:
+        frontmatter["notebook"] = ping.notebook
 
     # Build markdown content
     content_parts = []

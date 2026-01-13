@@ -96,6 +96,7 @@ Accuracy: {results['accuracy']}
 
 - ✅ Works in **JupyterLab** and **VS Code** notebooks
 - ✅ Auto-fills hostname, username, and working directory
+- ✅ **Captures notebook path** automatically (adds as tag and metadata)
 - ✅ Supports tags and titles
 - ✅ Shows formatted success/error messages
 - ✅ Pure Python implementation (no binary dependency)
@@ -134,6 +135,12 @@ The magic:
 
 **Config not found:**
 Create `~/.config/pig-client.json` with your token and server address.
+
+**Manually set notebook path:**
+If auto-detection doesn't work, set it manually:
+```python
+__notebook_path__ = "/full/path/to/my-notebook.ipynb"
+```
 
 **Connection errors:**
 Check that your Pig server is running and accessible at the configured address.
