@@ -98,16 +98,22 @@ Notes from Jupyter are automatically tagged with:
 - `jupyter` - marks it as from Jupyter
 - `hostname` - your machine name (e.g., `laptop`)
 - `username` - your username (e.g., `john`)
-- `notebook:name` - notebook filename (if detected)
+- `notebook:name` - notebook filename (if you set `__notebook_path__`)
 
 These appear as hashtags in the markdown: `#jupyter #laptop #john #evaluation`
+
+**Set notebook path (optional):**
+```python
+# Add at the top of your notebook to include notebook name in tags
+__notebook_path__ = "/path/to/my-experiment.ipynb"
+```
 
 ## Features
 
 - ✅ Works in **JupyterLab** and **VS Code** notebooks
 - ✅ Auto-fills hostname, username, and working directory
 - ✅ **Auto-tags with context**: jupyter, hostname, username
-- ✅ **Captures notebook path** automatically (adds as tag and metadata)
+- ✅ **Optional notebook path tracking** (set `__notebook_path__` variable)
 - ✅ Supports additional custom tags and titles
 - ✅ Shows formatted success/error messages
 - ✅ Pure Python implementation (no binary dependency)

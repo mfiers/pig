@@ -57,8 +57,8 @@ def get_pwd() -> str:
 def get_notebook_path() -> Optional[str]:
     """Get the current Jupyter notebook path if available
 
-    This tries multiple methods to detect the notebook path.
-    If unable to detect automatically, users can set it manually:
+    Auto-detection is difficult and not always reliable.
+    Users can set it manually at the top of their notebook:
         __notebook_path__ = "/path/to/notebook.ipynb"
     """
     try:
@@ -68,22 +68,16 @@ def get_notebook_path() -> Optional[str]:
         if ipython is None:
             return None
 
-        # Method 1: Check if user manually set it
+        # Check if user manually set it
         if hasattr(ipython, 'user_ns') and '__notebook_path__' in ipython.user_ns:
-            return ipython.user_ns['__notebook_path__']
+            path = ipython.user_ns['__notebook_path__']
+            # Validate it's a file path, not a directory
+            if path and (Path(path).suffix == '.ipynb' or '.' in Path(path).name):
+                return str(path)
 
-        # Method 2: Try ipykernel (works in JupyterLab and Notebook)
-        try:
-            import ipykernel
-            connection_file = Path(ipykernel.get_connection_file())
-            # Connection file is in the notebook's directory for some setups
-            return str(connection_file.parent)
-        except Exception:
-            pass
-
-        # Method 3: Check __file__ if available (VS Code)
-        if hasattr(ipython, '__file__'):
-            return ipython.__file__
+        # Auto-detection is unreliable, so we don't attempt it
+        # The connection file path doesn't give us the notebook path
+        # Users should set __notebook_path__ manually if they want this feature
 
     except Exception:
         pass
