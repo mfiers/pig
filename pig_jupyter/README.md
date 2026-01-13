@@ -92,12 +92,23 @@ Model evaluation results:
 Accuracy: {results['accuracy']}
 ```
 
+**Auto-tagging:**
+
+Notes from Jupyter are automatically tagged with:
+- `jupyter` - marks it as from Jupyter
+- `hostname` - your machine name (e.g., `laptop`)
+- `username` - your username (e.g., `john`)
+- `notebook:name` - notebook filename (if detected)
+
+These appear as hashtags in the markdown: `#jupyter #laptop #john #evaluation`
+
 ## Features
 
 - ✅ Works in **JupyterLab** and **VS Code** notebooks
 - ✅ Auto-fills hostname, username, and working directory
+- ✅ **Auto-tags with context**: jupyter, hostname, username
 - ✅ **Captures notebook path** automatically (adds as tag and metadata)
-- ✅ Supports tags and titles
+- ✅ Supports additional custom tags and titles
 - ✅ Shows formatted success/error messages
 - ✅ Pure Python implementation (no binary dependency)
 

@@ -44,7 +44,13 @@ echo "Quick reminder" | pig note
 Use Pig in Jupyter notebooks (JupyterLab, VS Code):
 
 ```bash
-# Install
+# Install from PyPI (recommended)
+pip install pig-jupyter
+
+# Or install from Test PyPI
+pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ pig-jupyter
+
+# Or install locally
 make install-jupyter
 ```
 
@@ -57,6 +63,8 @@ Training completed successfully!
 Accuracy: 94.3%
 Loss: 0.125
 ```
+
+**Auto-tagging**: Notes are automatically tagged with `#jupyter`, `#hostname`, `#username`, plus any custom tags you add.
 
 Works in JupyterLab, VS Code, and Classic Notebooks. See [example_notebook.ipynb](example_notebook.ipynb).
 

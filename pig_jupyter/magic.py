@@ -145,26 +145,35 @@ class PigMagic(Magics):
             token = config["token"]
             address = config["address"]
 
+            # Get system info
+            hostname = get_hostname()
+            username = get_username()
+            pwd = get_pwd()
+
             # Build request payload
             payload = {
                 "type": ping_type,
                 "message": cell.strip(),
-                "host": get_hostname(),
-                "username": get_username(),
-                "pwd": get_pwd(),
+                "host": hostname,
+                "username": username,
+                "pwd": pwd,
                 "date": datetime.now().isoformat(),
             }
+
+            # Build tags: always include jupyter, hostname, username
+
+            auto_tags = ["jupyter", hostname, username]
 
             # Add notebook path if available
             notebook_path = get_notebook_path()
             if notebook_path:
-                # Add as a tag and to message context
-                existing_tags = args.get("tags", "")
-                notebook_tag = f"notebook:{Path(notebook_path).stem}"
-                args["tags"] = f"{existing_tags},{notebook_tag}" if existing_tags else notebook_tag
-
-                # Also add full path to payload for reference
+                auto_tags.append(f"notebook:{Path(notebook_path).stem}")
                 payload["notebook"] = notebook_path
+
+            # Combine with user-provided tags
+            existing_tags = args.get("tags", "")
+            all_tags = auto_tags + ([existing_tags] if existing_tags else [])
+            args["tags"] = ",".join(all_tags)
 
             # Add optional fields
             if "tags" in args:

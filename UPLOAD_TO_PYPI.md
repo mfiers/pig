@@ -3,8 +3,8 @@
 ## Built Packages
 
 The following distribution files are ready in `dist/`:
-- `pig_jupyter-1.0.1-py3-none-any.whl` (wheel)
-- `pig_jupyter-1.0.1.tar.gz` (source distribution)
+- `pig_jupyter-1.0.2-py3-none-any.whl` (wheel)
+- `pig_jupyter-1.0.2.tar.gz` (source distribution)
 
 ## Upload to Test PyPI
 
