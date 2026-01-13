@@ -18,3 +18,4 @@ build/
 
 # Config files (contain secrets)
 server-config.yaml
+uv.lock

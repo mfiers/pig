@@ -6,8 +6,28 @@ build-backend = "setuptools.build_meta"
 name = "pig-jupyter"
 version = "1.0.0"
 description = "IPython magic for the Pig note-taking system"
-readme = "README.md"
+readme = "pig_jupyter/README.md"
 requires-python = ">=3.8"
+license = "MIT"
+authors = [
+    {name = "Mark Fiers", email = "mark.fiers@gmail.com"}
+]
+keywords = ["jupyter", "ipython", "notebook", "note-taking", "pig", "obsidian"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: IPython",
+    "Framework :: Jupyter",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
 dependencies = [
     "ipython>=7.0",
     "requests>=2.20",
@@ -17,6 +37,12 @@ dependencies = [
 dev = [
     "jupyterlab>=3.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/mfiers/pig"
+Documentation = "https://github.com/mfiers/pig/blob/main/pig_jupyter/README.md"
+Repository = "https://github.com/mfiers/pig"
+Issues = "https://github.com/mfiers/pig/issues"
 
 [tool.setuptools]
 packages = ["pig_jupyter"]
