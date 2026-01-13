@@ -1,0 +1,20 @@
+zig-cache/
+zig-out/
+.zig-cache/
+bin/
+notes/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Editor backups
+*~
+\#*\#
+.\#*
+
+# Config files (contain secrets)
+server-config.yaml
