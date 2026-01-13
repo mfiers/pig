@@ -1,0 +1,14 @@
+# Pig Server Configuration Example
+# Copy to server-config.yaml and edit
+
+host: 0.0.0.0  # Bind to all interfaces (useful for Docker access)
+port: 17654
+
+# Path where markdown notes will be stored
+storage_path: ./notes
+
+# List of valid authentication tokens
+# Generate with: openssl rand -base64 32
+tokens:
+  - dev-token  # Replace with secure tokens in production
+  - your-secret-token-here
