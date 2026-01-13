@@ -21,7 +21,7 @@ mkdir -p ~/.config
 cat > ~/.config/pig-client.json << 'EOF'
 {
   "token": "your-secret-token",
-  "address": "https://pig.fie.rs"
+  "address": "https://<YOUR-PIG_SERVER>"
 }
 EOF
 chmod 600 ~/.config/pig-client.json
@@ -71,7 +71,7 @@ Works in JupyterLab, VS Code, and Classic Notebooks. See [example_notebook.ipynb
 
 ## API
 
-**Endpoint:** `POST https://pig.fie.rs` (or your server)
+**Endpoint:** `POST https://<YOUR-PIG-SERVER>` (or your server)
 
 **Request:**
 ```json
@@ -201,5 +201,4 @@ MIT
 
 ## Links
 
-- **Server**: https://pig.fie.rs (public instance)
 - **Issues**: https://github.com/mfiers/pig/issues
